@@ -1,0 +1,4 @@
+The Gesture Tree's music box, piano and string notes come from the FluidR3 GM sound bank by Frank Wen,
+licensed under Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/), as rendered to MP3
+by Benjamin Gleitzman (https://github.com/gleitz/midi-js-soundfonts). The tree plays them unchanged, pitched to the
+nearest note, in web/tools/starlight-band.js.

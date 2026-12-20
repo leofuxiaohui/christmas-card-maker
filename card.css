@@ -720,25 +720,52 @@ body.is-playing { overflow: hidden; overscroll-behavior: none; background: #f5bd
 #maker #playTop button.cream svg { width: 18px; }
 #maker #playTop #sendKeep { background: var(--jam); border-color: var(--jam); color: white; }
 /* The Share menu: everything to send or keep, under the button (the owner, 2026-12-20). */
-#maker .share-hold { position: relative; }
-#maker #shareMenu {
+#maker :is(.share-hold, .music-hold) { position: relative; }
+#maker :is(#shareMenu, #tunes) {
   position: absolute; z-index: 6; top: calc(100% + 8px); right: 0; width: 238px; padding: 6px;
   display: grid; gap: 2px; background: #fffaf3; border-radius: 18px;
   box-shadow: 0 0 0 1px #ecd9cc, 0 14px 34px #5a1a2a33;
 }
-#maker #shareMenu[hidden] { display: none; }
-#maker #shareMenu button {
+#maker :is(#shareMenu, #tunes)[hidden] { display: none; }
+#maker :is(#shareMenu, #tunes) button {
   justify-content: flex-start; gap: 11px; width: 100%; height: 46px; padding: 0 12px; border: 0; border-radius: 12px;
   background: none; color: var(--plum); font: 600 15px/1.1 var(--round); text-align: left; box-shadow: none;
 }
-#maker #shareMenu button:not(:disabled):hover, #maker #shareMenu button:focus-visible { background: #f6e4da; }
-#maker #shareMenu button svg { width: 19px; height: 19px; flex: none; }
+#maker :is(#shareMenu, #tunes) button:not(:disabled):hover, #maker :is(#shareMenu, #tunes) button:focus-visible { background: #f6e4da; }
+#maker :is(#shareMenu, #tunes) button svg { width: 19px; height: 19px; flex: none; }
+/* The music box's menu: Play, the carols with a check by the one chosen, the chimes (card-play.js). */
+#maker #tunes { width: 276px; max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; }
+#maker #tunes #carols { display: grid; gap: 2px; }
+#maker #tunes #carols button { height: 40px; padding-left: 42px; font-weight: 550; font-size: 14.5px; }
+#maker #tunes [aria-checked=true] { color: var(--jam); }
+#maker #tunes #carols [aria-checked=true]::before { content: "✓"; position: absolute; left: 17px; font-weight: 800; }
+#maker #tunes #carols button { position: relative; }
+#maker #tunes .menu-label { margin: 6px 12px 2px; font: 700 11.5px/1.2 var(--round); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+#maker #tunes #sound { border-top: 1px solid #f0dfd3; border-radius: 0 0 12px 12px; margin-top: 4px; }
+#musicStatus { margin: 2px 0 4px; padding: 0 12px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+#musicStatus:empty { display: none; }
+/* On a phone the Music button sits left of Share, so its menu keeps to the right edge, as Share's does. */
+@media (max-width: 650px) {
+  #maker #tunes { position: fixed; top: calc(60px + env(safe-area-inset-top)); right: 8px; max-height: calc(100dvh - 76px); }
+}
+#maker #musicBtn.on { background: var(--jam); border-color: var(--jam); color: white; }
+/* Resting and full screen (card-play.js): the buttons, the hint and the cursor fade; a move, tap or key brings them back.
+   The flake and heart charms stay on their strings as part of the card; only their Snow and Lights labels go. */
+body.is-playing:is(.idle, .only) #maker :is(#playTop, #playBottom, #hint, .hangers span) { opacity: 0; }
+body.is-playing:is(.idle, .only) #maker :is(#playTop, #playBottom, .hangers) * { pointer-events: none !important; }
+body.is-playing.idle, body.is-playing.idle * { cursor: none !important; }
+#screenNote {
+  position: fixed; z-index: 7; left: 50%; bottom: calc(30px + env(safe-area-inset-bottom)); translate: -50% 0;
+  margin: 0; padding: 10px 18px; border-radius: 999px; background: #3a0f22d9; color: white;
+  font: 600 14px/1.3 var(--round); white-space: nowrap; pointer-events: none;
+}
+#screenNote:empty { display: none; }
 #keepStatus { margin: 2px 0 4px; padding: 0 12px; font-size: 13px; line-height: 1.35; color: var(--muted); }
 #keepStatus:empty { display: none; }
 #maker #themes { display: flex; padding: 4px; gap: 2px; }
 #maker #changeLook { display: none; }
 #maker #themes button { height: 42px; padding: 0 11px 0 8px; gap: 5px; border-radius: 32px; font-size: 13px; white-space: nowrap; }
-#maker #themes button[aria-pressed=true], #maker #sound[aria-pressed=true] { background: var(--jam); color: white; }
+#maker #themes button[aria-pressed=true] { background: var(--jam); color: white; }
 #maker #themes button svg { width: 28px; height: 31px; stroke: none; fill: initial; filter: drop-shadow(0 1px 1.4px #73111133); }
 
 
@@ -884,6 +911,8 @@ body.awaiting #playBottom { bottom: max(22px,env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: no-preference) {
   #maker .hangers button svg { transition: scale .25s; }
   #maker .only-play button { transition: background .16s, transform .16s, box-shadow .16s; }
+  #maker :is(#playTop, #playBottom, #hint, .hangers span) { transition: opacity .5s; }
+  body.is-playing:not(.idle, .only) #maker :is(#playTop, #playBottom, #hint, .hangers span) { transition-duration: .18s; }
   #maker .only-play button:active { transform: scale(.94); }
   @keyframes open-note {
     from { opacity: .25; transform: translate(var(--dx,0),var(--dy,15px)) scale(.25) rotate(-8deg); }

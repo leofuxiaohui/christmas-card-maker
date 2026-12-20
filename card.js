@@ -1115,16 +1115,15 @@
   $("replay").onclick = replay;
   $("sound").onclick = ()=>{
     const on = music.set(!music.enabled());
-    $("sound").setAttribute("aria-pressed",String(on));
+    $("sound").setAttribute("aria-checked",String(on));
     symbol($("sound"),on?"music":"muted");
-    $("sound").title = on?"Mute chimes":"Turn on chimes";
   };
   document.addEventListener("click",e=>{
     if (!preview && e.target.closest("#tray button,#matches button,[data-key]")) music.play("pick");
   });
   for (const event of ["pointerdown","keydown","click"]) {
     document.addEventListener(event,e=>{
-      if (animation && !e.target.closest("#replay,#sound") && e.key!=="Tab") stopReplay();
+      if (animation && !e.target.closest("#replay,.music-hold,#fullScreen") && e.key!=="Tab") stopReplay();
     },true);
   }
   document.addEventListener("keydown",e=>{
