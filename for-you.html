@@ -31,6 +31,26 @@ img { max-width: 100%; }
 .bl-brand img { width: 28px; height: 28px; flex: none; display: block; }
 .bl-top nav { display: flex; gap: 18px; font-size: 15px; }
 .bl-top nav a { color: var(--muted); text-decoration: none; } .bl-top nav a:hover, .bl-top nav a[aria-current] { color: var(--ink); }
+/* The fold: a chevron at the bar's end hides the bar, for room to read or play; a tab at the top brings it back. The
+   choice is kept (localStorage bl-fold) on every page with this bar. A post's progress line stays. */
+.bl-fold, .bl-unfold { display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--ink);
+  background: #fffdf8; color: var(--ink); cursor: pointer; padding: 0; }
+.bl-fold { width: 34px; height: 34px; flex: none; border-radius: 10px; margin-left: -6px; }
+.bl-fold:hover, .bl-unfold:hover { background: #f6efdc; }
+.bl-fold svg, .bl-unfold svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bl-unfold { display: none; position: fixed; top: 0; right: 18px; z-index: 6; gap: 6px; height: 30px; padding: 0 12px 0 8px;
+  border-top: 0; border-radius: 0 0 12px 12px; box-shadow: var(--sd2); font: 700 13px/1 var(--round); }
+.bl-unfold img { width: 18px; height: 18px; }
+.bl-folded .bl-bar { border-bottom: 0; } .bl-folded .bl-bar .bl-top { display: none; }
+.bl-folded .bl-unfold { display: inline-flex; }
+@media (pointer: coarse) { .bl-unfold { height: 40px; } }
+/* On a phone the chevron is a 28px mark with a 40x44 tap, so logo, button and chevron fit from 320 up (UAT rows 701, 848) */
+@media (max-width: 560px) { .bl-fold { width: 28px; height: 28px; margin-left: -6px; position: relative; }
+  .bl-fold::after { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
+  .bl-top .bl-btn { padding: 0 9px; }
+  /* folded, the tab sits above the page's first row (a tool's Share pill) instead of on it */
+  .bl-unfold { height: 36px; right: 12px; } .bl-unfold::after { content: ""; position: absolute; inset: 0 0 auto; height: 44px; }
+  .bl-folded body { padding-top: 10px; } }
 .bl-top nav .bl-gh { display: inline-flex; align-items: center; } .bl-top nav .bl-gh .vz-gitmark { width: 20px; height: 20px; }  /* the GitHub mark after About me, as the home bar (BLOG_SOP F7) */
 /* Tools opens a box of the tools where a pointer can hover; a phone's tap opens /tools, which lists them */
 .bl-dd { position: relative; } .bl-dd-menu { display: none; }
@@ -657,9 +677,9 @@ article h2 { scroll-margin-top: 76px; }
   .bl-stack td[data-k]:not([class])::before { border: 0; padding: 0; font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
 }
 /* The bar's button gets shorter on a narrow phone, as the home page's does, so logo and button fit without a sideways
-   scroll: "Start the course" at 375, "Start" at 360 and under (its aria-label keeps the whole name) */
+   scroll: "Start the course" at 390, "Start" under 390 (its aria-label keeps the whole name) */
 @media (max-width: 400px) { .bl-top .bl-btn .bl-free { display: none; } }
-@media (max-width: 370px) { .bl-top .bl-btn .bl-rest { display: none; } }
+@media (max-width: 389px) { .bl-top .bl-btn .bl-rest { display: none; } }  /* 389: room for the fold chevron */
 /* The same cross-fade as the app's pages on a phone (web/style.css), so a link from the landing page into the blog
    finishes its transition instead of aborting it. */
 @media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
