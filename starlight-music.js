@@ -58,7 +58,9 @@ export function bars(song) {
 // chords and a string pad, in a hall. Its notes (about 1.1 MB, in starlight-notes/) load on the first Play; if they
 // can't, the same band is made in code. onSong(name) says which carol is playing. choice: -1 plays the carols one
 // after another, else that one again and again.
-const NOTES = new URL("./starlight-notes", import.meta.url).href;
+// A playable tree file carries the notes by name (starlight-keep.js), as its modules have no address to go from.
+const NOTES = globalThis.TreeFiles ? "notes" : new URL("./starlight-notes", import.meta.url).href;
+export const INSTRUMENTS = ["music_box", "acoustic_grand_piano", "string_ensemble_1"];
 // The recorded notes are soft and the made-in-code band loud: these bring both to the old bells' loudness
 // (measured as RMS over Jingle Bells, 2026-12-20: old bells .030, recorded ×4.5 = .031, code ×.5 = .029).
 export const LOUD = {box: 4.5, synth: .5};
@@ -83,7 +85,7 @@ export function music(onChange, onSong = () => {}) {
   }
 
   function band() {
-    loading ||= Promise.all(["music_box", "acoustic_grand_piano", "string_ensemble_1"].map(i => notes(ctx, NOTES, i)))
+    loading ||= Promise.all(INSTRUMENTS.map(i => notes(ctx, NOTES, i)))
       .then(([lead, piano, strings]) => lead.size && piano.size && strings.size ? {leadName: "music_box", lead, piano, strings} : {synth: true},
             () => ({synth: true}));
     return loading;

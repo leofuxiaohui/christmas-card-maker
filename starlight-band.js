@@ -16,12 +16,16 @@ export const RANGES = {music_box: [5, 6], celesta: [4, 6], glockenspiel: [5, 6],
 const midi = name => 12 * (Number(name.at(-1)) + 1) + STEP[name[0]] + (name[1] === "b" ? -1 : 0);
 
 // Fetch and decode one instrument's notes: a Map from MIDI pitch to its AudioBuffer.
-export async function notes(ctx, base, instrument) {
-  const [lo, hi] = RANGES[instrument], out = new Map();
-  const names = [];
+export function noteNames(instrument) {
+  const [lo, hi] = RANGES[instrument], names = [];
   for (let o = lo; o <= hi; o++) for (const n of NOTE_NAMES) names.push(n + o);
-  await Promise.all(names.map(async name => {
-    const r = await fetch(`${base}/${instrument}/${name}.mp3`);
+  return names;
+}
+export async function notes(ctx, base, instrument) {
+  const out = new Map();
+  await Promise.all(noteNames(instrument).map(async name => {
+    const url = `${base}/${instrument}/${name}.mp3`;
+    const r = await fetch(globalThis.TreeFiles?.[url] || url);   // a playable tree file carries them (starlight-keep.js)
     if (r.ok) out.set(midi(name), await ctx.decodeAudioData(await r.arrayBuffer()));
   }));
   return out;
