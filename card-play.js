@@ -40,11 +40,14 @@
     if (on) say("Tap the card to bring back the buttons.");
     else wake();
   }
+  // A move counts once the pointer is 6 px from where it last woke the buttons, so a still mouse's jitter doesn't, and a
+  // slow one does: measured from the last event, a pull in 4 px steps never woke them (UAT row 815).
   addEventListener("pointermove", event => {
     if (event.pointerType === "touch") return;
     const moved = lastX === undefined || Math.hypot(event.clientX - lastX, event.clientY - lastY) > 6;
+    if (!moved || performance.now() <= quietUntil) return;
     lastX = event.clientX; lastY = event.clientY;
-    if (moved && performance.now() > quietUntil) wake();
+    wake();
   }, {capture: true, passive: true});
   let down;
   addEventListener("pointerdown", event => {
@@ -53,6 +56,7 @@
   }, {capture: true, passive: true});
   addEventListener("pointerup", event => {   // a tap, not a drag that turns the card, brings the buttons back
     if (only && down && Math.hypot(event.clientX - down.x, event.clientY - down.y) < 10 && performance.now() - down.t < 450) setOnly(false);
+    else wake();  // the end of a pull or a turn starts the 5 s again
   }, {capture: true, passive: true});
   for (const type of ["keydown", "wheel"]) addEventListener(type, wake, {capture: true, passive: true});
 

@@ -17,7 +17,7 @@ function cardCovers({arch, text, use, gradient, shine, repeat}) {
         ${art(id)}
         <g fill="${ink}">
           ${text(d.greeting.trim() || "Merry Christmas",d.font,[0,3].includes(d.font)?42:33,267,"",id+"-title")}
-          ${d.to.trim() ? text("To "+d.to.trim(),1,22,134,'x="180" y="115"') : shine(180,107,8,foil)}
+          ${d.to.trim() ? text("To "+d.to.trim(),1,20,134,'x="180" y="118"') : shine(180,107,8,foil)}
         </g>
         <g fill="${footer}">
           ${d.from.trim() ? text("From "+d.from.trim(),1,23,222,'x="180" y="448"') :

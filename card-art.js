@@ -52,10 +52,12 @@ const CardArt = (() => {
   // The caption and signature sit near the bottom, over the water or snow.
   const darkScene = i => [2,7,8,10,12,13,14,16].includes(i);
   // Link order is permanent: Small, Medium, Large, Tiny, Huge and Steady, Light, Blizzard, Heavy. Each size is about
-  // 2.2 times the one before, Tiny to Huge, and each amount about 1.7 to 2.2 times more snow, falling a little faster
-  // (the owner, 2026-12-20: "see if they scale gradually"). Only Blizzard brings the wind.
+  // 2.2 times the one before, Tiny to Huge, and each amount about 1.4 to 1.9 times more snow, falling a little faster
+  // (the owner, 2026-12-20: "see if they scale gradually"; then "make steady and heavy snowfall more heavy", so Steady
+  // went from 1 to 1.5 and Heavy from 1.7 to 2.5, with Light and Blizzard moved to keep the steps even). Only Blizzard
+  // brings the wind.
   const snowSizes = [.6,1.3,3,.3,7];
-  const snowAmounts = [1,.45,2.6,1.7];
+  const snowAmounts = [1.5,.8,3.5,2.5];
   const snowPace = [1,1.25,.34,.7];
   // A transparent evening print shades the sky and adds the lights painted
   // for this particular landscape. Editor and player fade in the same print.
@@ -204,7 +206,7 @@ const CardArt = (() => {
       ${print?"":dust}<g opacity="${soften ? .66 : 1}">${sides}</g>
       <g fill="${ink}">
       ${text(greeting,d.font,[0,3].includes(d.font)?43:33,330,"",id+"-curve")}
-      ${d.to.trim() ? text("To "+d.to.trim(),1,18,114,'x="180" y="95"') : shine(180,84,6,foil)}
+      ${d.to.trim() ? text("To "+d.to.trim(),1,17,114,'x="180" y="97"') : shine(180,84,6,foil)}
       ${d.from.trim() ? text("From "+d.from.trim(),1,21,225,'x="180" y="454"') :
         shine(180,448,8,foil)+`<path d="M125 448h42m26 0h42" stroke="${foil}"/>`}
       </g>`;
@@ -415,7 +417,7 @@ const CardArt = (() => {
       <path d="M16 202V180A162 162 0 0 1 340 180V202" stroke="#d4a754" stroke-dasharray=".5 5" stroke-linecap="round" stroke-width="1.5" fill="none"/>
       <g fill="${ink}">
         ${text(title,d.font,[0,3].includes(d.font)?45:34,283,"","sl-greeting")}
-        ${d.to.trim() ? text("To "+d.to.trim(),1,22,158,'x="178" y="113"') : use("heart",178,103,16)}
+        ${d.to.trim() ? text("To "+d.to.trim(),1,20,158,'x="178" y="117"') : use("heart",178,103,16)}
         ${d.from.trim() ? text("From "+d.from.trim(),1,24,242,'x="178" y="449"') : shine(178,442,9,"#bd8139")+'<path stroke="#bd8139" d="M124 442h38m32 0h38"/>'}
       </g>
       ${shine(178,34,7,"#cd8d36")}

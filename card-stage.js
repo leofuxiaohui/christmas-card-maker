@@ -210,8 +210,10 @@ function PaperStage(stage, A, onFold, onGift, onEffect, onFrame) {
     const metrics = getComputedStyle(stage);
     topSpace = parseFloat(metrics.paddingTop);
     bottomSpace = parseFloat(metrics.paddingBottom);
-    // Cap the backing buffer regardless of the phone’s pixel density.
-    dpr = Math.min(2.5, Math.max(1.35, devicePixelRatio), Math.sqrt(2600000 / Math.max(1, width * height)));
+    // Cap the backing buffer regardless of the phone’s pixel density. A phone draws at 2x, not 2.5: a third fewer
+    // pixels every frame, so it runs cooler, and a 3x screen still looks sharp (the owner, 2026-12-20: "less heat").
+    const most = matchMedia("(pointer: coarse)").matches ? 2 : 2.5;
+    dpr = Math.min(most, Math.max(1.35, devicePixelRatio), Math.sqrt(2600000 / Math.max(1, width * height)));
     if (canvas.width !== Math.round(width * dpr)) canvas.width = Math.round(width * dpr);
     if (canvas.height !== Math.round(height * dpr)) canvas.height = Math.round(height * dpr);
     wake();

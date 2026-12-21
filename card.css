@@ -70,7 +70,8 @@ html[data-kept] body { margin: 0; }
   width: calc(var(--width) * var(--powder) * 1px);
   background: radial-gradient(closest-side,#fffdf6 12%,#fffdf6b0 40%,#fffdf600);
 }
-#snowfall svg { display: block; rotate: calc(var(--turn) * var(--alpha)); }
+#snowfall span { display: block; rotate: calc(var(--turn) * var(--alpha)); }
+#snowfall svg { display: block; }
 /* Wind carries fine snow through the gaps between the large flakes. Move each
    layer exactly one tile per cycle so the gusts can pass without a jump. */
 #snowfall.blizzard::before, #snowfall.blizzard::after {
@@ -348,7 +349,7 @@ html[data-kept] body { margin: 0; }
       snow-sway calc(var(--sway) * var(--pace)) ease-in-out infinite alternate;
     animation-delay: calc(var(--delay) * var(--pace));
   }
-  .snowy #snowfall svg {
+  .snowy #snowfall span {
     animation: snow-turn calc(var(--spin) * var(--pace)) linear calc(var(--delay) * var(--pace)) infinite;
   }
   .snowy #snowfall.blizzard i { --wind: min(10cqh,9cqw); }
@@ -454,7 +455,8 @@ html[data-kept] body { margin: 0; }
   #maker #covers button { width: 89px; gap: 3px; padding: 3px 0; font-size: 12px; }
   #maker #covers button span { height: 51px; }
   #maker #tray:is([data-group=lights],[data-group=words]) button { height: var(--tray-size); }
-  #maker #message .tip, #maker #message h2 { display: none; }
+  #maker #message .tip { display: none; }
+  #maker #letteringTitle { margin: 6px 0 0; font-size: 14px; }  /* after To and From it names what the buttons change */
   #maker #decorate { position: relative; padding-top: 1px; }
   #decorate .option-strip { margin: 0 -5px 2px; }
   #maker #tray button img { height: 100%; width: 100%; }
@@ -469,7 +471,8 @@ html[data-kept] body { margin: 0; }
   #maker #message :is(input, #note) { min-height: 37px; margin-top: 2px; padding-block: 5px; }
   #maker #giftNotes { min-height: 30px; padding: 0 8px; font-size: 13px; gap: 3px; }
   #maker #giftNotes svg { width: 20px; height: 20px; }
-  #maker .names, #maker #noteLine, #maker #fonts { margin: 4px 0 0; }
+  #maker .names, #maker #noteLine { margin: 4px 0 0; }
+  #maker #fonts { margin: 3px 0 0; }
   #maker #fonts button { min-height: 44px; height: 44px; font-size: 15px; }  /* a finger's 44 px (2026-12-20) */
   #maker #fonts button:is(:first-child,:nth-child(4)) span { font-size: 20px; }
 }

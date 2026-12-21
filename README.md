@@ -6,6 +6,13 @@ Design a paper Christmas card that pops up in 3D when it opens. Pick a tree and 
 
 **[▶ Make a card at agentclassroom.dev/art/christmas-card](https://agentclassroom.dev/art/christmas-card)**: free, no sign-in, nothing to install.
 
+## See it
+
+<table>
+<tr><td width="50%" align="center" valign="top"><img src="docs/design.webp" alt="Trees, papers and backdrops change one after another"><br><b>Design</b>: a tree, a paper and a backdrop</td><td width="50%" align="center" valign="top"><img src="docs/decorate.webp" alt="Ornaments from four collections go onto the tree"><br><b>Decorate</b>: more than 80 ornaments</td></tr>
+<tr><td width="50%" align="center" valign="top"><img src="docs/message.webp" alt="A greeting is typed, then shown in four letterings"><br><b>Write</b>: your greeting, in your lettering</td><td width="50%" align="center" valign="top"><img src="docs/phone.webp" alt="On a phone, the card arrives folded, opens, and its tree stands up" width="180"><br><b>On a phone</b>: the card a friend gets</td></tr>
+</table>
+
 ## What you can do
 
 - **Design**: pick a tree and a style for the paper, with snow and lights.
@@ -60,6 +67,7 @@ A link you share from your own copy opens `for-you.html` on your own server, so 
 | `popup/` | The tree and ornament pictures, and their catalog |
 | `fonts/` | The lettering fonts |
 | `site/` | The icons the page shares with the rest of the site |
+| `docs/` | The clips in this README, recorded from the page as it plays |
 
 ## Credits and license
 

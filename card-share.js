@@ -5,6 +5,26 @@ const CardShare = (() => {
   const kept = document.documentElement.dataset.kept;
   const share = $("shareDialog"), save = $("saveDialog");
   const maxItems = 40;
+  // Short links (workshop/links.py): the card's own repo blanks this, and shares the long link (scripts/art_export.py).
+  const SHORT = "";
+  const made = new Map(), ready = new Map();
+  // A short link for a card's long one, agentclassroom.dev/s/<8 letters> (the owner, 2026-12-20: "why the link copy is
+  // so long?"). Made once per card; when the site can't make it, the long link is shared.
+  function shorten(long) {
+    if (!SHORT || !/^https?:$/.test(location.protocol)) return Promise.resolve(long);
+    if (!made.has(long)) {
+      const u = new URL(long);
+      made.set(long, fetch(SHORT, {method:"POST", headers:{"content-type":"application/json"},
+        body:JSON.stringify({url:u.pathname+u.search+u.hash})})
+        .then(r => r.ok ? r.json() : Promise.reject(Error(r.status)))
+        .then(j => { const short = location.origin + j.url; ready.set(long, short); return short; })
+        .catch(() => long));
+    }
+    return made.get(long);
+  }
+  // Wait a little for the short link, so Copy doesn't take the long one while it's on its way; then whichever is there.
+  const soon = (long, ms) => Promise.race([shorten(long), new Promise(go => setTimeout(() => go(ready.get(long) || long), ms))]);
+  let warm = () => {};
 
   function encode(d) {
     const data = [7,d.tree,d.paper,d.scene,d.font,d.lights,d.snow,d.greeting,d.to,d.from,d.items,d.garland,d.note,d.cover,d.snowSize,d.snowAmount ?? 0];
@@ -107,11 +127,17 @@ const CardShare = (() => {
   function setup(getCard, capture, previewRecipient) {
     const isLocal = ["localhost","127.0.0.1","[::1]","0.0.0.0"].includes(location.hostname);
     const status = $("shareStatus"), manual = $("manual"), send = $("sendCard");
-    let url;
+    let url, long;
+    // A card's own address, so a chat's preview says "A Christmas card for you" (holiday_card.FOR_YOU).
+    const cardLink = () => new URL("for-you.html", location.href).href + "#card=" + encode(getCard());
+    // Start the short link as the Share menu opens, so it's there by the time Copy or Send is pressed.
+    warm = () => { if (!kept) shorten(cardLink()); };
     $("shareCard").hidden = Boolean(kept);
     $("shareCard").onclick = () => {
-      // A card's own address, so a chat's preview says "A Christmas card for you" (holiday_card.FOR_YOU).
-      url = new URL("for-you.html", location.href).href + "#card=" + encode(getCard());
+      long = cardLink();
+      url = ready.get(long) || long;
+      shorten(long).then(short => { if (long === short || !share.open || manual.value !== long) return;
+        url = short; manual.value = short; });
       status.textContent = "";
       manual.value = url;
       manual.hidden = true;
@@ -130,6 +156,8 @@ const CardShare = (() => {
     }
     $("copyLink").onclick = async () => {
       try {
+        url = await soon(long, 1500);
+        manual.value = url;
         await navigator.clipboard.writeText(url);
         manual.hidden = true;
         status.textContent = isLocal ? "Local link copied." : "Link copied. Paste it into a message.";
@@ -139,6 +167,8 @@ const CardShare = (() => {
     };
     send.onclick = async () => {
       try {
+        // The sheet needs the press itself, so no wait here: the short link if it's back, else the long one.
+        url = ready.get(long) || url;
         await navigator.share({url,title:"A Christmas card for you"});
       } catch (error) {
         if (error.name!=="AbortError") manualCopy();
@@ -248,6 +278,7 @@ const CardShare = (() => {
     button.onclick = () => {
       if (only()) return only().click();
       if (!list.hidden) return close(true);
+      warm();
       $("keepStatus").textContent = "";
       list.hidden = false;
       button.setAttribute("aria-expanded","true");

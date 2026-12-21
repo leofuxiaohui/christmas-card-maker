@@ -9,7 +9,7 @@
   const maxItems = CardShare.maxItems;
   const original = {
     tree: 1, paper: 1, scene: 0, font: 0, greeting: "Merry Christmas", to: "", from: "", note: "",
-    lights: true, snow: true, snowSize: 0, snowAmount: 0, garland: 0, cover: 0,  // Small snow falls from the start (the owner, 2026-12-20)
+    lights: true, snow: true, snowSize: 1, snowAmount: 0, garland: 0, cover: 0,  // Medium, Steady snow falls from the start (the owner, 2026-12-20)
     items: [
       ["star",180,124,50,0],["bow",180,168,41,0],
       ["ruby",142,218,28,-14],["gold",213,216,32,12],
@@ -564,7 +564,9 @@
       if (f.crystal>=0) {
         flake.style.setProperty("--spin",Math.abs(f.spin)+"s");
         flake.style.setProperty("--turn",Math.sign(f.spin)+"turn");
-        flake.innerHTML = A.svg(A.snowCrystals[f.crystal],"-20 -20 40 40");
+        // The crystal turns on a span, not on the svg: Chrome can't hand an svg's own rotation to the GPU, so 12 of
+        // them kept a phone's main thread busy every frame (1,000 ms a second at 4x slowdown; 3 ms on a span).
+        flake.innerHTML = "<span>"+A.svg(A.snowCrystals[f.crystal],"-20 -20 40 40")+"</span>";
       }
       snowfall.append(flake);
     }
